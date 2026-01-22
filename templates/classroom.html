@@ -1,0 +1,30 @@
+<form method="post">
+    {% csrf_token %}
+    
+    <label for="date">Date:</label>
+    <input type="date" name="attendance_date" value="{{ today|date:'Y-m-d' }}">
+    
+    <ul>
+        {% for student in students %}
+            <li>
+                <strong>{{ student.enrollment_number }}:</strong> {{ student.first_name }} {{ student.last_name }}
+                
+                <span style="margin-left: 20px;">
+                    <input type="radio" name="status_{{ student.id }}" value="Present" id="p{{ student.id }}">
+                    <label for="p{{ student.id }}">Present</label>
+                    
+                    <input type="radio" name="status_{{ student.id }}" value="Absent" id="a{{ student.id }}" checked>
+                    <label for="a{{ student.id }}">Absent</label>
+                </span>
+            </li>
+        {% empty %}
+            <li>No students found.</li>
+        {% endfor %}
+    </ul>
+
+    <button type="submit">Save Attendance</button>
+</form>
+
+<hr>
+<a href="{% url 'add_student' pk=classroom.pk %}">Add Student</a>
+<a href="{% url 'get_csv' pk=classroom.pk %}">download csv</a>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{ user.username }}</h1>
+    <ul>
+        {% for classroom in classrooms %}
+        {% if classroom.teacher == user %}
+            <li>
+                <a href="{% url 'classroom_detail' pk=classroom.pk %}"><strong>Class Name:</strong> {{ classroom.name }} <br>
+                <strong>Teacher:</strong> {{ classroom.teacher.username }}
+                </a>
+            </li>
+        {% endif %}
+        {% empty %}
+            <li>No classrooms found.</li>
+        {% endfor %}
+    </ul>
+    <h3>
+        add classroom <a href="{% url 'create_classroom' %}">here</a>
+    </h3>
+</body>
+</html>
